@@ -1,11 +1,9 @@
+import { publicPaddlePortalURL } from "./worker/portal-url.js";
+
 export const ACTIVATION_ACCEPTED_MESSAGE =
   "If we find an email associated with the one provided, we will send an activation email back to them.";
 
 const EMAIL = /^[^@\s]+@[^@\s]+$/;
-const TRUSTED_PORTAL_HOSTS = new Set([
-  "customer-portal.paddle.com",
-  "sandbox-customer-portal.paddle.com",
-]);
 
 const TRUSTED_RECOVERY_ENDPOINTS = Object.freeze({
   sandbox: Object.freeze({
@@ -55,28 +53,13 @@ export function validateLicenseConfig(config) {
     throw new Error("License self-service is not configured.");
   }
 
-  const portalURL = new URL(config.customerPortalURL);
-  const expectedPortalHost = config.environment === "sandbox"
-    ? "sandbox-customer-portal.paddle.com"
-    : "customer-portal.paddle.com";
-  if (
-    !isValidRecoveryPath(config.recoveryPath, config.environment) ||
-    portalURL.protocol !== "https:" ||
-    portalURL.hostname !== expectedPortalHost ||
-    !TRUSTED_PORTAL_HOSTS.has(portalURL.hostname) ||
-    portalURL.port ||
-    portalURL.username ||
-    portalURL.password ||
-    portalURL.pathname !== "/" ||
-    portalURL.search ||
-    portalURL.hash
-  ) {
+  if (!isValidRecoveryPath(config.recoveryPath, config.environment)) {
     throw new Error("License self-service is not configured.");
   }
 
   return Object.freeze({
     recoveryPath: config.recoveryPath,
-    customerPortalURL: portalURL.href,
+    customerPortalURL: publicPaddlePortalURL(config.customerPortalURL, config.environment),
   });
 }
 
@@ -146,8 +129,10 @@ function startLicenseSelfService() {
   });
 
   config = validateLicenseConfig(window.__COVE_SITE_CONFIG__);
-  portalLink.href = config.customerPortalURL;
-  portalLink.removeAttribute("aria-disabled");
+  if (config.customerPortalURL) {
+    portalLink.href = config.customerPortalURL;
+    portalLink.removeAttribute("aria-disabled");
+  }
   submitButton.disabled = false;
 }
 

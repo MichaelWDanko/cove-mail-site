@@ -69,6 +69,10 @@ The GitHub Pages workflow requires these repository or environment variables:
 - `COVE_MONTHLY_PRICE_ID`, using the production monthly Paddle price ID.
 - `COVE_ANNUAL_PRICE_ID`, using the production annual Paddle price ID.
 - `COVE_PADDLE_PRODUCT_ID`, when a product ID is available for the catalog.
+- `COVE_PADDLE_CUSTOMER_PORTAL_URL`, the public live sign-in URL from Paddle under
+  **My account → Settings → Customer portal**. Set this as a repository Actions
+  variable before deploying `release`. Use the account-level link with no query
+  string or fragment.
 
 The static production build uses `/catalog.json` for the two price IDs, calls
 Paddle's browser SDK for localized price preview, and sends recovery requests
@@ -90,6 +94,7 @@ COVE_SITE_ENV=production \
 COVE_PADDLE_CLIENT_TOKEN=live_replace_with_client_token \
 COVE_MONTHLY_PRICE_ID=pri_replace_with_monthly_price_id \
 COVE_ANNUAL_PRICE_ID=pri_replace_with_annual_price_id \
+COVE_PADDLE_CUSTOMER_PORTAL_URL="${COVE_PADDLE_CUSTOMER_PORTAL_URL:?Set the public live Paddle portal URL}" \
 npm run build:pages
 ```
 
@@ -119,5 +124,7 @@ to preview prices or open checkout.
 
 The build produces a Cloudflare Workers-compatible `dist/` directory for
 private ChatGPT Sites staging. Runtime values are managed by Sites and are not
-committed. Production deployment uses the separate static Pages workflow from
-`release`.
+committed. Set `COVE_PADDLE_CUSTOMER_PORTAL_URL` to the public sandbox portal URL
+to enable subscription management in staging. Pricing and activation recovery
+remain available when the sandbox portal URL is absent. Production deployment
+uses the separate static Pages workflow from `release`.

@@ -1,14 +1,14 @@
+import { publicPaddlePortalURL } from "../worker/portal-url.js";
+
 const ENVIRONMENTS = Object.freeze({
   sandbox: Object.freeze({
     paddleEnvironment: "sandbox",
     recoveryPath: "https://api.staging.covemail.ai/v1/recovery-requests",
-    customerPortalURL: "https://sandbox-customer-portal.paddle.com/",
     tokenPrefix: "test_",
   }),
   production: Object.freeze({
     paddleEnvironment: "production",
     recoveryPath: "https://api.covemail.ai/v1/recovery-requests",
-    customerPortalURL: "https://customer-portal.paddle.com/",
     tokenPrefix: "live_",
   }),
 });
@@ -36,6 +36,11 @@ export function createStaticSiteConfig(environment = process.env) {
   const monthlyPriceID = requiredValue(environment, "COVE_MONTHLY_PRICE_ID");
   const annualPriceID = requiredValue(environment, "COVE_ANNUAL_PRICE_ID");
   const productID = String(environment.COVE_PADDLE_PRODUCT_ID ?? "").trim();
+  const portalSetting = String(environment.COVE_PADDLE_CUSTOMER_PORTAL_URL ?? "").trim();
+  const customerPortalURL = publicPaddlePortalURL(portalSetting, siteEnvironment);
+  if (!customerPortalURL && (siteEnvironment === "production" || portalSetting)) {
+    throw new Error("COVE_PADDLE_CUSTOMER_PORTAL_URL must be a public Paddle sign-in URL for the site environment.");
+  }
 
   return Object.freeze({
     environment: siteEnvironment,
@@ -44,7 +49,7 @@ export function createStaticSiteConfig(environment = process.env) {
     catalogPath: "./catalog.json",
     catalogEnvironment: siteEnvironment,
     recoveryPath: configuration.recoveryPath,
-    customerPortalURL: configuration.customerPortalURL,
+    customerPortalURL,
     offers: Object.freeze([
       Object.freeze({ billingInterval: "month", priceId: monthlyPriceID, productId: productID }),
       Object.freeze({ billingInterval: "year", priceId: annualPriceID, productId: productID }),

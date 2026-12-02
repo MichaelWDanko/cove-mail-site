@@ -12,40 +12,57 @@ import {
 const homeHtml = await readFile(new URL("../index.html", import.meta.url), "utf8");
 const html = await readFile(new URL("../subscription.html", import.meta.url), "utf8");
 const licenseScript = await readFile(new URL("../license.js", import.meta.url), "utf8");
+const productionPortal = "https://customer-portal.paddle.com/cpl_01aaaaaaaaaaaaaaaaaaaaaaaa";
+const sandboxPortal = "https://sandbox-customer-portal.paddle.com/cpl_01bbbbbbbbbbbbbbbbbbbbbbbb";
 
 test("uses only the environment-matched Paddle customer portal", () => {
   assert.equal(
     validateLicenseConfig({
       environment: "sandbox",
       recoveryPath: "/api/license-recovery",
-      customerPortalURL: "https://sandbox-customer-portal.paddle.com/",
+      customerPortalURL: sandboxPortal,
     }).customerPortalURL,
-    "https://sandbox-customer-portal.paddle.com/",
+    sandboxPortal,
   );
   assert.equal(
     validateLicenseConfig({
       environment: "production",
       recoveryPath: "/api/license-recovery",
-      customerPortalURL: "https://customer-portal.paddle.com/",
+      customerPortalURL: productionPortal,
     }).customerPortalURL,
-    "https://customer-portal.paddle.com/",
+    productionPortal,
   );
   assert.equal(
     validateLicenseConfig({
       environment: "production",
       recoveryPath: "https://api.covemail.ai/v1/recovery-requests",
-      customerPortalURL: "https://customer-portal.paddle.com/",
+      customerPortalURL: productionPortal,
     }).recoveryPath,
     "https://api.covemail.ai/v1/recovery-requests",
   );
-  assert.throws(
-    () => validateLicenseConfig({
+});
+
+test("keeps activation recovery available with no usable portal link", () => {
+  const invalidPortals = [
+    undefined,
+    "https://customer-portal.paddle.com/",
+    "https://example.invalid/portal",
+    "https://user:pass@customer-portal.paddle.com/cpl_example",
+    sandboxPortal,
+    `${productionPortal}/subscriptions/sub_example`,
+    `${productionPortal}?token=fixture`,
+    `${productionPortal}#fragment`,
+  ];
+  for (const customerPortalURL of invalidPortals) {
+    assert.deepEqual(validateLicenseConfig({
       environment: "production",
-      recoveryPath: "/api/license-recovery",
-      customerPortalURL: "https://example.invalid/portal",
-    }),
-    /not configured/,
-  );
+      recoveryPath: "https://api.covemail.ai/v1/recovery-requests",
+      customerPortalURL,
+    }), {
+      recoveryPath: "https://api.covemail.ai/v1/recovery-requests",
+      customerPortalURL: null,
+    });
+  }
 });
 
 test("activation request contains only the normalized email", () => {

@@ -12,13 +12,14 @@ const sandboxEnvironment = {
   COVE_SITE_ENV: "sandbox",
   COVE_PADDLE_CLIENT_TOKEN: "test_client_token",
 };
+const sandboxPortal = "https://sandbox-customer-portal.paddle.com/cpl_01bbbbbbbbbbbbbbbbbbbbbbbb";
 
 test("selects only the staging catalog for sandbox", () => {
   const config = resolveRuntimeConfig(sandboxEnvironment);
   assert.equal(config.paddleEnvironment, "sandbox");
   assert.equal(config.catalogURL, "https://api.staging.covemail.ai/v1/commerce/catalog");
   assert.equal(config.recoveryURL, "https://api.staging.covemail.ai/v1/recovery-requests");
-  assert.equal(config.customerPortalURL, "https://sandbox-customer-portal.paddle.com/");
+  assert.equal(config.customerPortalURL, null);
 });
 
 test("selects only the production catalog for a live token", () => {
@@ -29,7 +30,7 @@ test("selects only the production catalog for a live token", () => {
   assert.equal(config.paddleEnvironment, "production");
   assert.equal(config.catalogURL, "https://api.covemail.ai/v1/commerce/catalog");
   assert.equal(config.recoveryURL, "https://api.covemail.ai/v1/recovery-requests");
-  assert.equal(config.customerPortalURL, "https://customer-portal.paddle.com/");
+  assert.equal(config.customerPortalURL, null);
 });
 
 test("rejects mixed environment credentials", () => {
@@ -45,15 +46,28 @@ test("rejects mixed environment credentials", () => {
 test("serves public browser config without a backend credential", async () => {
   const response = await worker.fetch(
     new Request("https://example.test/site-config.js"),
-    { ...sandboxEnvironment, ASSETS: { fetch() { throw new Error("not used"); } } },
+    { ...sandboxEnvironment, COVE_PADDLE_CUSTOMER_PORTAL_URL: sandboxPortal },
   );
   const body = await response.text();
   assert.equal(response.status, 200);
   assert.match(body, /test_client_token/);
   assert.match(body, /\/api\/license-recovery/);
-  assert.match(body, /sandbox-customer-portal\.paddle\.com/);
+  assert.ok(body.includes(sandboxPortal));
   assert.doesNotMatch(body, /api\.staging\.covemail\.ai/);
   assert.doesNotMatch(body, /apiKey|secret|credential/i);
+});
+
+test("omits an authenticated portal URL from browser configuration", async () => {
+  const response = await worker.fetch(
+    new Request("https://example.test/site-config.js?v=2"),
+    { ...sandboxEnvironment, COVE_PADDLE_CUSTOMER_PORTAL_URL: sandboxPortal + "?token=fixture" },
+  );
+  const body = await response.text();
+  assert.equal(response.status, 200);
+  assert.match(body, /"customerPortalURL":null/);
+  assert.match(body, /\/api\/catalog/);
+  assert.match(body, /\/api\/license-recovery/);
+  assert.doesNotMatch(body, /token=fixture/);
 });
 
 test("accepts exactly one monthly and one annual catalog offer", () => {
