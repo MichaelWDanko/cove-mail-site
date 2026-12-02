@@ -27,14 +27,19 @@ for (const file of [
   await cp(resolve(root, file), resolve(client, file));
 }
 await cp(resolve(root, "assets"), resolve(client, "assets"), { recursive: true });
+await mkdir(resolve(client, "worker"), { recursive: true });
+await cp(resolve(root, "worker/portal-url.js"), resolve(client, "worker/portal-url.js"));
 await cp(resolve(root, "worker/index.js"), resolve(output, "server/index.js"));
+await cp(resolve(root, "worker/portal-url.js"), resolve(output, "server/portal-url.js"));
 await cp(resolve(root, ".openai/hosting.json"), resolve(output, ".openai/hosting.json"));
 
 const requiredFiles = [
   "dist/server/index.js",
+  "dist/server/portal-url.js",
   "dist/client/index.html",
   "dist/client/checkout.js",
   "dist/client/license.js",
+  "dist/client/worker/portal-url.js",
   "dist/client/pricing.html",
   "dist/client/subscription.html",
   "dist/.openai/hosting.json",

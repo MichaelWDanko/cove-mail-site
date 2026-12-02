@@ -10,6 +10,7 @@ const port = Number(process.env.PORT ?? 4173);
 function loadLocalEnvironment() {
   return {
     COVE_SITE_ENV: process.env.COVE_SITE_ENV ?? "sandbox",
+    COVE_PADDLE_CUSTOMER_PORTAL_URL: process.env.COVE_PADDLE_CUSTOMER_PORTAL_URL,
     COVE_PADDLE_CLIENT_TOKEN:
       process.env.COVE_PADDLE_CLIENT_TOKEN ?? "test_local_preview_token",
   };

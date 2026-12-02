@@ -1,10 +1,11 @@
+import { publicPaddlePortalURL } from "./portal-url.js";
+
 const ENVIRONMENTS = Object.freeze({
   sandbox: Object.freeze({
     paddleEnvironment: "sandbox",
     catalogEnvironment: "sandbox",
     catalogURL: "https://api.staging.covemail.ai/v1/commerce/catalog",
     recoveryURL: "https://api.staging.covemail.ai/v1/recovery-requests",
-    customerPortalURL: "https://sandbox-customer-portal.paddle.com/",
     tokenPrefix: "test_",
   }),
   production: Object.freeze({
@@ -12,7 +13,6 @@ const ENVIRONMENTS = Object.freeze({
     catalogEnvironment: "production",
     catalogURL: "https://api.covemail.ai/v1/commerce/catalog",
     recoveryURL: "https://api.covemail.ai/v1/recovery-requests",
-    customerPortalURL: "https://customer-portal.paddle.com/",
     tokenPrefix: "live_",
   }),
 });
@@ -61,7 +61,7 @@ export function resolveRuntimeConfig(env) {
     catalogURL: configuration.catalogURL,
     recoveryPath: "/api/license-recovery",
     recoveryURL: configuration.recoveryURL,
-    customerPortalURL: configuration.customerPortalURL,
+    customerPortalURL: publicPaddlePortalURL(env.COVE_PADDLE_CUSTOMER_PORTAL_URL, siteEnvironment),
   });
 }
 
