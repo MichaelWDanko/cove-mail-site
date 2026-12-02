@@ -28,34 +28,34 @@ def mix(a, b, t):
 
 def hero(x, y):
     t = y / 1999
-    color = mix((247, 251, 250), (237, 246, 243), t / .45) if t < .45 else mix((237, 246, 243), (253, 252, 248), (t - .45) / .55)
+    color = mix((247, 251, 254), (236, 245, 251), t / .45) if t < .45 else mix((236, 245, 251), (255, 254, 250), (t - .45) / .55)
     alpha = .045 * max(0, 1 - t / .84)
     for line in (x < 2, y % 116 < 2):
         if line:
-            color = mix(color, (8, 127, 134), alpha)
+            color = mix(color, (8, 127, 192), alpha)
     return (*color, 255)
 
 
 def connection(x, y):
-    color = (16, 42, 58)
+    color = (9, 27, 52)
     alpha = .05 * max(0, 1 - y / 1999 / .72)
     for line in (x < 2, y % 116 < 2):
         if line:
-            color = mix(color, (91, 202, 208), alpha)
+            color = mix(color, (85, 196, 250), alpha)
     return (*color, 255)
 
 
 def glow(x, y):
     radius = math.hypot(x - 255.5, y - 255.5) / (255.5 * math.sqrt(2))
     if radius < .42:
-        rgba = mix((42, 176, 177, 51), (221, 239, 233, 20), radius / .42)
+        rgba = mix((93, 189, 232, 51), (209, 232, 245, 20), radius / .42)
     else:
-        rgba = (221, 239, 233, round(20 * max(0, 1 - (radius - .42) / .28)))
+        rgba = (209, 232, 245, round(20 * max(0, 1 - (radius - .42) / .28)))
     return rgba
 
 
 png('hero.png', 116, 2000, hero)
 png('connection.png', 116, 2000, connection)
 png('glow.png', 512, 512, glow)
-png('utility.png', 1, 512, lambda x, y: (*mix((247, 251, 250), (234, 244, 241), y / 511), 255))
-png('pricing-glow.png', 512, 512, lambda x, y: (43, 176, 177, round(36 * max(0, 1 - math.hypot(x - 255.5, y - 255.5) / 255.5))))
+png('utility.png', 1, 512, lambda x, y: (*mix((247, 251, 254), (231, 242, 249), y / 511), 255))
+png('pricing-glow.png', 512, 512, lambda x, y: (93, 189, 232, round(36 * max(0, 1 - math.hypot(x - 255.5, y - 255.5) / 255.5))))
