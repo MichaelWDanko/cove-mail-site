@@ -144,7 +144,7 @@ test("combines a direct latest download with trial details and checkout", async 
   assert.match(html, /<h1>Download Cove Mail for Mac\.<\/h1>/);
   assert.match(html, /data-download-link/);
   assert.equal(html.match(new RegExp(directDownloadURL.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g"))?.length, 1);
-  assert.match(html, /Requires macOS 14 or later\./);
+  assert.match(html, /Requires macOS 15 or later\./);
   assert.match(html, /Download for Apple silicon/);
   assert.match(html, /Drag Cove Mail to Applications\./);
   assert.match(html, /<section id="pricing"[^>]*>/);
