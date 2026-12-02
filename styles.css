@@ -116,8 +116,9 @@ main > section, .footer { contain: layout paint; }
 .plan-price span, .price-card > p:not(.plan-label):not(.plan-price) { color: var(--muted); font-size: 13px; line-height: 1.65; }
 .purchase-button { width: 100%; margin-top: auto; border: 0; cursor: pointer; font-family: inherit; }
 .checkout-status { max-width: 850px; min-height: 24px; margin: 26px auto 0; color: var(--muted); font-size: 13px; text-align: center; }
-.checkout-status[data-tone="success"] { color: #176b52; font-weight: 700; }
-.checkout-status[data-tone="error"] { color: #a33e36; font-weight: 700; }
+.checkout-status [data-tone="success"] { color: #176b52; font-weight: 700; }
+.checkout-status [data-tone="error"] { color: #a33e36; font-weight: 700; }
+.checkout-activation-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px 20px; }
 .purchase-boundary { max-width: 700px; margin: 8px auto 0; color: #688084; font-size: 11px; line-height: 1.55; text-align: center; }
 .purchase-terms { max-width: 700px; margin: 8px auto 0; color: #688084; font-size: 11px; line-height: 1.55; text-align: center; }
 .purchase-terms a { color: var(--ink); font-weight: 700; }

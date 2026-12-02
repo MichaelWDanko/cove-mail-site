@@ -128,10 +128,8 @@ async function startCheckout() {
   const plans = normalizeCatalog(await catalogResponse.json(), config.catalogEnvironment);
   const Paddle = initializePaddle(window.Paddle, config, (event) => {
     if (event?.name === "checkout.completed") {
-      renderStatus(
-        "Payment received. Cove Mail will email your activation link after the signed Paddle event is verified.",
-        "success",
-      );
+      renderStatus("Payment received.", "success");
+      document.querySelector("[data-checkout-activation-help]").hidden = false;
     }
   });
   const prices = await previewPlans(Paddle, plans);
