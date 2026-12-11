@@ -207,7 +207,7 @@ test("states the main privacy and product boundaries", async () => {
   const privacy = await readPage("privacy-policy.html");
   const terms = await readPage("terms-of-service.html");
 
-  assert.match(privacy, /We do not operate\s+a\s+hosted copy of your mailbox/);
+  assert.match(privacy, /Cove Mail does not operate\s+a\s+hosted copy of your mailbox/);
   assert.match(privacy, /does not send diagnostic reports automatically/);
   assert.match(privacy, /does not\s+currently use a separate website analytics service/);
   assert.match(terms, /One paid license may be used on up to three Macs/);
