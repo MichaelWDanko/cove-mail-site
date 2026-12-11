@@ -11,6 +11,12 @@ import zlib
 OUTPUT = Path(__file__).resolve().parents[1] / 'assets' / 'backgrounds'
 OUTPUT.mkdir(parents=True, exist_ok=True)
 
+PAPER = (255, 255, 255)
+PEARL = (245, 245, 246)
+PEARL_SECONDARY = (241, 242, 243)
+PEARL_EDGE = (213, 218, 223)
+PEARL_SHADOW = (174, 187, 196)
+
 
 def png(name, width, height, pixel):
     def chunk(kind, data):
@@ -28,11 +34,11 @@ def mix(a, b, t):
 
 def hero(x, y):
     t = y / 1999
-    color = mix((247, 251, 254), (236, 245, 251), t / .45) if t < .45 else mix((236, 245, 251), (255, 254, 250), (t - .45) / .55)
-    alpha = .045 * max(0, 1 - t / .84)
+    color = mix(PAPER, PEARL, t)
+    alpha = .35 * max(0, 1 - t / .84)
     for line in (x < 2, y % 116 < 2):
         if line:
-            color = mix(color, (8, 127, 192), alpha)
+            color = mix(color, PEARL_EDGE, alpha)
     return (*color, 255)
 
 
@@ -48,14 +54,14 @@ def connection(x, y):
 def glow(x, y):
     radius = math.hypot(x - 255.5, y - 255.5) / (255.5 * math.sqrt(2))
     if radius < .42:
-        rgba = mix((93, 189, 232, 51), (209, 232, 245, 20), radius / .42)
+        rgba = mix((*PEARL_SHADOW, 52), (*PEARL_EDGE, 20), radius / .42)
     else:
-        rgba = (209, 232, 245, round(20 * max(0, 1 - (radius - .42) / .28)))
+        rgba = (*PEARL_EDGE, round(20 * max(0, 1 - (radius - .42) / .28)))
     return rgba
 
 
 png('hero.png', 116, 2000, hero)
 png('connection.png', 116, 2000, connection)
 png('glow.png', 512, 512, glow)
-png('utility.png', 1, 512, lambda x, y: (*mix((247, 251, 254), (231, 242, 249), y / 511), 255))
-png('pricing-glow.png', 512, 512, lambda x, y: (93, 189, 232, round(36 * max(0, 1 - math.hypot(x - 255.5, y - 255.5) / 255.5))))
+png('utility.png', 1, 512, lambda x, y: (*mix(PAPER, PEARL_SECONDARY, y / 511), 255))
+png('pricing-glow.png', 512, 512, lambda x, y: (*PEARL_SHADOW, round(24 * max(0, 1 - math.hypot(x - 255.5, y - 255.5) / 255.5))))

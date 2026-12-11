@@ -9,17 +9,17 @@
     <meta property="og:url" content="https://covemail.ai/" />
     <meta property="og:title" content="Cove Mail | Bring Your Own AI to Email" />
     <meta property="og:description" content="Connect an AI agent to your email through Cove Mail's local MCP server. Choose the accounts and actions it can use." />
-    <meta property="og:image" content="https://covemail.ai/assets/cove-mail-social-v2.png" />
+    <meta property="og:image" content="https://covemail.ai/assets/cove-mail-social-v3.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Cove Mail app icon with Bring Your Own AI to Email." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Cove Mail | Bring Your Own AI to Email" />
     <meta name="twitter:description" content="Connect an AI agent to your email through Cove Mail's local MCP server. Choose the accounts and actions it can use." />
-    <meta name="twitter:image" content="https://covemail.ai/assets/cove-mail-social-v2.png" />
+    <meta name="twitter:image" content="https://covemail.ai/assets/cove-mail-social-v3.png" />
     <meta name="twitter:image:alt" content="Cove Mail app icon with Bring Your Own AI to Email." />
     <link rel="icon" href="./assets/cove-mail-favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="./styles.css?v=24" />
+    <link rel="stylesheet" href="./styles.css?v=25" />
     <script defer src="./app.js?v=9"></script>
   </head>
   <body>
@@ -59,17 +59,18 @@
             <div class="window-toolbar">
               <div class="traffic" aria-hidden="true"><i></i><i></i><i></i></div>
               <strong>All Inboxes</strong>
-              <span class="toolbar-icon" aria-hidden="true">⌕</span>
+              <span class="toolbar-icon" aria-hidden="true">↩ &nbsp; ↪ &nbsp; ···</span>
             </div>
             <div class="mail-layout">
               <aside class="mail-sidebar">
+                <div class="mailbox compose"><i>✎</i><span>New message</span></div>
                 <p>Favorites</p>
-                <div class="mailbox active"><span>▣</span> All Inboxes <b>6</b></div>
-                <div class="mailbox"><span>☆</span> Flagged <b>2</b></div>
+                <div class="mailbox active"><i>▣</i><span>All Inboxes</span><b>6</b></div>
+                <div class="mailbox"><i>☆</i><span>Flagged</span><b>2</b></div>
                 <p>Accounts</p>
-                <div class="mailbox"><i class="provider gmail">G</i> Work</div>
-                <div class="mailbox"><i class="provider icloud">●</i> Personal</div>
-                <div class="sync-pill"><i></i> Up to date</div>
+                <div class="mailbox"><i>▱</i><span>Work</span></div>
+                <div class="mailbox"><i>▱</i><span>Personal</span></div>
+                <div class="sync-pill"><i></i><span>Up to date</span></div>
               </aside>
               <div class="message-column">
                 <div class="search-field">⌕ &nbsp; Search all mail</div>
@@ -77,16 +78,18 @@
                 <article class="message-item"><span class="avatar coral">RB</span><div><small>Rowan Books <time>8:16</time></small><strong>Your July reading list</strong><p>Four new releases for you…</p><em>Personal · iCloud</em></div></article>
                 <article class="message-item"><span class="avatar blue">AP</span><div><small>Alex Park <time>Tue</time></small><strong>Weekend plans</strong><p>The trail looks perfect…</p><em>Personal · iCloud</em></div></article>
               </div>
-              <article class="reading-pane">
-                <div class="reader-actions" aria-hidden="true">↩ &nbsp; ↪ &nbsp; □ &nbsp; ···</div>
-                <small>Today at 9:42 AM</small>
+              <div class="reading-pane">
                 <h2>Launch notes for review</h2>
-                <div class="sender"><span class="avatar accent">ML</span><span><strong>Maya Lin</strong><small>to me · Work</small></span></div>
-                <p>Hi Jordan,</p>
-                <p>Here are the final notes from our launch review. Could you confirm the onboarding copy and Thursday preview?</p>
-                <div class="attachment"><span>DOC</span><strong>Launch-notes.docx</strong><small>24 KB</small></div>
-                <p>Thanks,<br />Maya</p>
-              </article>
+                <article class="reader-card">
+                  <div class="sender"><span class="avatar accent">ML</span><span><strong>Maya Lin</strong><small>to me · Work</small></span></div>
+                  <div class="attachment"><span>DOC</span><strong>Launch-notes.docx</strong><small>24 KB</small></div>
+                  <div class="reader-body">
+                    <p>Hi Jordan,</p>
+                    <p>Here are the final notes from our launch review. Could you confirm the onboarding copy and Thursday preview?</p>
+                    <p>Thanks,<br />Maya</p>
+                  </div>
+                </article>
+              </div>
             </div>
           </div>
           <div class="stage-chip chip-left"><kbd>AI</kbd><span><strong>Your MCP agent</strong><small>Connected by you</small></span></div>
@@ -140,14 +143,20 @@
           <div class="demo-caption"><span>Compass</span><strong>Find mail or choose a command.</strong><p>Messages, mailboxes, compose, and Settings appear in one focused view.</p></div>
           <div class="compass-scene">
             <div class="compass-window" role="img" aria-label="Compass finding a command or message">
-              <div class="compass-input"><span>⌕</span><strong>Search mail or choose a command</strong></div>
-              <p>Quick actions</p>
-              <div class="compass-result active"><span>✎</span><strong>Compose new message</strong></div>
-              <div class="compass-result"><span>⌕</span><strong>Search by sender or subject</strong><small>Mail search</small></div>
-              <div class="compass-result"><span>▣</span><strong>Go to Inbox</strong><small>Work Gmail</small></div>
-              <div class="compass-result"><span>⚙</span><strong>Open AI connection settings</strong><small>Settings</small></div>
+              <header class="compass-header">
+                <p>Compass</p>
+                <div class="compass-input"><span>⌕</span><strong>Search mail or go anywhere</strong><span class="compass-close">×</span></div>
+              </header>
+              <div class="compass-list">
+                <p>Actions</p>
+                <div class="compass-result active"><span>✎</span><strong>Compose new message</strong><small>return</small></div>
+                <div class="compass-result"><span>⌕</span><strong>Search by sender or subject</strong><small>Mail search</small></div>
+                <p>Common Mailboxes</p>
+                <div class="compass-result"><span>▣</span><strong>Go to Inbox</strong><small>Work Gmail</small></div>
+                <p>Settings</p>
+                <div class="compass-result"><span>⚙</span><strong>Open AI connection settings</strong><small>→</small></div>
+              </div>
             </div>
-            <div class="floating-chip compass-feature-chip" aria-hidden="true"><i>C</i><span><strong>Compass</strong><small>Mail and settings</small></span></div>
             <div class="floating-chip compass-search-chip" aria-hidden="true"><i>⌕</i><span><strong>Local search</strong><small>Across connected accounts</small></span></div>
           </div>
         </div>
